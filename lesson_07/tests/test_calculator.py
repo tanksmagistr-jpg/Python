@@ -1,11 +1,15 @@
-﻿import pytest
-from pages.calculator_page import CalculatorPage
+﻿from pages.calculator_page import CalculatorPage
+
 
 class TestCalculator:
     def test_slow_calculation(self, chrome_driver):
         # Открыть страницу калькулятора
         calc_page = CalculatorPage(chrome_driver)
-        calc_page.open("https://bonigarcia.dev/selenium-webdriver-java/slow-calculator.html")
+        url = (
+            "https://bonigarcia.dev/selenium-webdriver-java/slow-"
+            "calculator.html"
+        )
+        calc_page.open(url)
 
         # Установить задержку 45 секунд
         calc_page.set_delay(45)
@@ -16,6 +20,6 @@ class TestCalculator:
         calc_page.click_eight()
         calc_page.click_equals()
 
-        # Получить результат (ожидание до 45+ сек)
+        # Получить результат
         result = calc_page.get_result()
         assert result == "15"
